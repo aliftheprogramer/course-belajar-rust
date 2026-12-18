@@ -1,0 +1,880 @@
+<!DOCTYPE HTML>
+<html lang="id" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Rust Unsafe - Bahasa Pemrograman Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Terjemahan bahasa Indonesia dari The Rust Programming Language">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-9b260d1d.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4fe66237.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Bahasa Pemrograman Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="unsafe-rust"><a class="header" href="#unsafe-rust">Unsafe Rust</a></h2>
+<p>Semua kode yang sudah kita bahas sejauh ini dijamin keamanan memorinya oleh Rust
+pada saat kompilasi. Namun, di dalam Rust ada bahasa kedua yang tersembunyi dan
+tidak menerapkan jaminan keamanan memori tersebut. Bahasa ini disebut <em>unsafe
+Rust</em>. Cara kerjanya sama seperti Rust biasa, tetapi memberi kita <em>superpower</em>
+tambahan.</p>
+<p>Unsafe Rust ada karena, pada dasarnya, analisis statis bersifat konservatif.
+Ketika kompilator mencoba menentukan apakah sebuah kode memenuhi jaminan
+tersebut, lebih baik baginya menolak beberapa program yang sebenarnya valid
+daripada menerima program yang tidak valid. Meskipun kode tersebut <em>mungkin</em>
+baik-baik saja, jika kompilator Rust tidak memiliki informasi yang cukup untuk
+yakin, ia akan menolak kode itu. Dalam kasus seperti ini, kamu bisa menggunakan
+kode unsafe untuk memberi tahu kompilator, “Percayalah padaku, aku tahu apa
+yang sedang kulakukan.” Namun, perlu diingat bahwa kamu menggunakan unsafe Rust
+atas risikomu sendiri: Jika kode unsafe digunakan dengan salah, masalah bisa
+terjadi akibat ketidakamanan memori, seperti dereferensi <em>null pointer</em>.</p>
+<p>Alasan lain mengapa Rust memiliki “alter ego” yang unsafe adalah perangkat keras
+komputer pada dasarnya memang tidak aman. Jika Rust tidak mengizinkan operasi
+unsafe, kamu tidak akan bisa melakukan tugas-tugas tertentu. Rust perlu
+mengizinkanmu melakukan pemrograman sistem tingkat rendah, seperti berinteraksi
+langsung dengan sistem operasi, atau bahkan menulis sistem operasimu sendiri.
+Bekerja dengan pemrograman sistem tingkat rendah adalah salah satu tujuan bahasa
+ini. Mari kita jelajahi apa yang bisa kita lakukan dengan unsafe Rust dan
+bagaimana cara melakukannya.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="unsafe-superpowers"></a></p>
+<h3 id="menjalankan-unsafe-superpowers"><a class="header" href="#menjalankan-unsafe-superpowers">Menjalankan <em>Unsafe Superpowers</em></a></h3>
+<p>Untuk beralih ke unsafe Rust, gunakan kata kunci <code>unsafe</code> lalu mulai blok baru
+yang berisi kode unsafe. Ada lima tindakan di unsafe Rust yang tidak bisa kamu
+lakukan di Rust aman, yang kita sebut <em>unsafe superpowers</em>. Superpower tersebut
+meliputi kemampuan untuk:</p>
+<ol>
+<li>Mendereferensi <em>raw pointer</em>.</li>
+<li>Memanggil fungsi atau <em>method</em> unsafe.</li>
+<li>Mengakses atau mengubah variabel <em>static</em> yang <em>mutable</em>.</li>
+<li>Mengimplementasikan <em>trait</em> unsafe.</li>
+<li>Mengakses field dari <code>union</code>.</li>
+</ol>
+<p>Penting untuk dipahami bahwa <code>unsafe</code> tidak mematikan <em>borrow checker</em> atau
+menonaktifkan pemeriksaan keamanan Rust lainnya: Jika kamu menggunakan referensi
+di dalam kode unsafe, referensi tersebut tetap diperiksa. Kata kunci <code>unsafe</code>
+hanya memberimu akses ke lima fitur ini, yang kemudian tidak diperiksa oleh
+kompilator untuk keamanan memori. Kamu tetap mendapatkan tingkat keamanan
+tertentu di dalam blok unsafe.</p>
+<p>Selain itu, <code>unsafe</code> tidak berarti kode di dalam blok tersebut pasti berbahaya
+atau pasti akan menimbulkan masalah keamanan memori. Maksudnya adalah sebagai
+programmer, kamu yang memastikan bahwa kode di dalam blok <code>unsafe</code> mengakses
+memori dengan cara yang valid.</p>
+<p>Manusia bisa saja melakukan kesalahan. Namun, dengan mewajibkan kelima operasi
+unsafe ini berada di dalam blok yang diberi anotasi <code>unsafe</code>, kamu akan tahu
+bahwa setiap kesalahan terkait keamanan memori pasti berada di dalam blok
+<code>unsafe</code>. Jaga agar blok <code>unsafe</code> tetap kecil. Kamu akan bersyukur nantinya
+ketika menyelidiki bug memori.</p>
+<p>Untuk mengisolasi kode unsafe sebanyak mungkin, sebaiknya bungkus kode tersebut
+dalam <em>safe abstraction</em> dan sediakan API yang aman. Ini akan kita bahas nanti
+di bab ini ketika kita meninjau fungsi dan <em>method</em> unsafe. Sebagian dari
+standar library diimplementasikan sebagai <em>safe abstraction</em> di atas kode unsafe
+yang sudah diaudit. Membungkus kode unsafe dalam <em>safe abstraction</em> mencegah
+penggunaan <code>unsafe</code> bocor ke semua tempat di mana kamu atau penggunamu ingin
+memakai fungsionalitas yang diimplementasikan dengan kode unsafe, karena
+menggunakan <em>safe abstraction</em> itu aman.</p>
+<p>Mari kita lihat satu per satu kelima unsafe superpower tersebut. Kita juga akan
+melihat beberapa abstraksi yang menyediakan antarmuka aman untuk kode unsafe.</p>
+<h3 id="mendereferensi-raw-pointer"><a class="header" href="#mendereferensi-raw-pointer">Mendereferensi <em>Raw Pointer</em></a></h3>
+<p>Di Bab 4, di bagian <a href="ch04-02-references-and-borrowing.html#dangling-references">“Dangling References”</a><!-- ignore -->,
+kita sudah menyebutkan bahwa kompilator memastikan referensi selalu valid. Unsafe
+Rust memiliki dua tipe baru yang disebut <em>raw pointer</em> dan mirip dengan
+referensi. Seperti referensi, <em>raw pointer</em> bisa bersifat <em>immutable</em> atau
+<em>mutable</em>, dan ditulis masing-masing sebagai <code>*const T</code> dan <code>*mut T</code>. Tanda
+bintang bukanlah operator dereferensi; ia merupakan bagian dari nama tipe. Dalam
+konteks <em>raw pointer</em>, <em>immutable</em> berarti pointer tersebut tidak bisa langsung
+diberi nilai baru setelah didereferensi.</p>
+<p>Berbeda dengan referensi dan <em>smart pointer</em>, <em>raw pointer</em>:</p>
+<ul>
+<li>Diizinkan mengabaikan aturan peminjaman, misalnya dengan memiliki pointer
+<em>immutable</em> dan <em>mutable</em> sekaligus, atau beberapa pointer <em>mutable</em> ke lokasi
+yang sama</li>
+<li>Tidak dijamin menunjuk ke memori yang valid</li>
+<li>Diizinkan bernilai <em>null</em></li>
+<li>Tidak mengimplementasikan pembersihan otomatis</li>
+</ul>
+<p>Dengan memilih untuk tidak membiarkan Rust menerapkan jaminan-jaminan ini, kamu
+bisa menukar keamanan yang dijamin dengan performa yang lebih baik, atau dengan
+kemampuan untuk berinteraksi dengan bahasa lain atau perangkat keras yang tidak
+tercakup oleh jaminan Rust.</p>
+<p>Kode 20-1 menunjukkan cara membuat <em>raw pointer</em> yang <em>immutable</em> dan yang
+<em>mutable</em>.</p>
+<figure class="listing" id="listing-20-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut num = 5;
+
+    let r1 = &amp;raw const num;
+    let r2 = &amp;raw mut num;
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 20-1: Membuat raw pointer dengan operator raw borrow</figcaption>
+</figure>
+<p>Perhatikan bahwa kita tidak menyertakan kata kunci <code>unsafe</code> dalam kode ini. Kita
+bisa membuat <em>raw pointer</em> di dalam kode aman; kita hanya tidak bisa
+mendereferensi <em>raw pointer</em> di luar blok unsafe, seperti yang akan kamu lihat
+sebentar lagi.</p>
+<p>Kita sudah membuat <em>raw pointer</em> menggunakan operator raw borrow: <code>&amp;raw const num</code>
+membuat <em>raw pointer</em> <code>*const i32</code> yang <em>immutable</em>, dan <code>&amp;raw mut num</code> membuat
+<em>raw pointer</em> <code>*mut i32</code> yang <em>mutable</em>. Karena kita membuatnya langsung dari
+variabel lokal, kita tahu bahwa <em>raw pointer</em> khusus ini valid, tetapi kita tidak
+bisa berasumsi seperti itu untuk sembarang <em>raw pointer</em>.</p>
+<p>Untuk menunjukkannya, selanjutnya kita akan membuat <em>raw pointer</em> yang tidak bisa
+kita pastikan validitasnya, dengan menggunakan kata kunci <code>as</code> untuk melakukan
+<em>cast</em> nilai alih-alih menggunakan operator raw borrow. Kode 20-2 menunjukkan
+cara membuat <em>raw pointer</em> ke lokasi sembarang di memori. Mencoba menggunakan
+memori sembarang adalah <em>undefined</em>: Mungkin ada data di alamat itu atau mungkin
+tidak, kompilator mungkin mengoptimalkan kode sehingga tidak ada akses memori,
+atau program mungkin berhenti dengan <em>segmentation fault</em>. Biasanya tidak ada
+alasan bagus untuk menulis kode seperti ini, terutama jika kamu bisa memakai
+operator raw borrow, tetapi hal ini memang mungkin dilakukan.</p>
+<figure class="listing" id="listing-20-2">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let address = 0x012345usize;
+    let r = address as *const i32;
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 20-2: Membuat raw pointer ke alamat memori sembarang</figcaption>
+</figure>
+<p>Ingat bahwa kita bisa membuat <em>raw pointer</em> di dalam kode aman, tetapi kita tidak
+bisa mendereferensi <em>raw pointer</em> dan membaca data yang ditunjuknya. Pada Kode
+20-3, kita menggunakan operator dereferensi <code>*</code> pada sebuah <em>raw pointer</em>, yang
+memerlukan blok <code>unsafe</code>.</p>
+<figure class="listing" id="listing-20-3">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut num = 5;
+
+    let r1 = &amp;raw const num;
+    let r2 = &amp;raw mut num;
+
+    unsafe {
+        println!("r1 is: {}", *r1);
+        println!("r2 is: {}", *r2);
+    }
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 20-3: Mendereferensi raw pointer di dalam blok <code>unsafe</code></figcaption>
+</figure>
+<p>Membuat pointer tidak menimbulkan bahaya; baru ketika kita mencoba mengakses
+nilai yang ditunjuknya, kita mungkin berhadapan dengan nilai yang tidak valid.</p>
+<p>Perhatikan juga bahwa pada Kode 20-1 dan 20-3, kita membuat <em>raw pointer</em>
+<code>*const i32</code> dan <code>*mut i32</code> yang keduanya menunjuk ke lokasi memori yang sama,
+tempat <code>num</code> disimpan. Jika kita mencoba membuat referensi <em>immutable</em> dan
+<em>mutable</em> ke <code>num</code> sekaligus, kode tersebut tidak akan terkompilasi karena aturan
+kepemilikan Rust tidak mengizinkan referensi <em>mutable</em> bersamaan dengan referensi
+<em>immutable</em> mana pun. Dengan <em>raw pointer</em>, kita bisa membuat pointer <em>mutable</em>
+dan pointer <em>immutable</em> ke lokasi yang sama, lalu mengubah data melalui pointer
+<em>mutable</em>, yang berpotensi menyebabkan <em>data race</em>. Berhati-hatilah!</p>
+<p>Dengan semua bahaya ini, mengapa kamu harus menggunakan <em>raw pointer</em>? Salah satu
+kegunaan utamanya adalah ketika berinteraksi dengan kode C, seperti yang akan
+kamu lihat di bagian berikutnya. Kegunaan lain adalah ketika membangun
+<em>safe abstraction</em> yang tidak bisa dipahami oleh <em>borrow checker</em>. Kita akan
+memperkenalkan fungsi unsafe lalu melihat contoh <em>safe abstraction</em> yang
+menggunakan kode unsafe.</p>
+<h3 id="memanggil-fungsi-atau-method-unsafe"><a class="header" href="#memanggil-fungsi-atau-method-unsafe">Memanggil Fungsi atau <em>Method</em> Unsafe</a></h3>
+<p>Jenis operasi kedua yang bisa kamu lakukan di dalam blok unsafe adalah memanggil
+fungsi unsafe. Fungsi dan <em>method</em> unsafe terlihat persis seperti fungsi dan
+<em>method</em> biasa, tetapi mereka memiliki tambahan <code>unsafe</code> sebelum bagian lain
+dari definisinya. Kata kunci <code>unsafe</code> dalam konteks ini menunjukkan bahwa fungsi
+tersebut memiliki persyaratan yang harus kita penuhi saat memanggilnya, karena
+Rust tidak bisa menjamin kita sudah memenuhi persyaratan tersebut. Dengan
+memanggil fungsi unsafe di dalam blok <code>unsafe</code>, kita menyatakan bahwa kita sudah
+membaca dokumentasi fungsi ini dan kita bertanggung jawab untuk memenuhi kontrak
+fungsi tersebut.</p>
+<p>Berikut adalah fungsi unsafe bernama <code>dangerous</code> yang tidak melakukan apa pun di
+dalam badannya:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    unsafe fn dangerous() {}
+
+    unsafe {
+        dangerous();
+    }
+<span class="boring">}</span></code></pre>
+<p>Kita harus memanggil fungsi <code>dangerous</code> di dalam blok <code>unsafe</code> yang terpisah.
+Jika kita mencoba memanggil <code>dangerous</code> tanpa blok <code>unsafe</code>, kita akan mendapat
+error:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling unsafe-example v0.1.0 (file:///projects/unsafe-example)
+error[E0133]: call to unsafe function `dangerous` is unsafe and requires unsafe block
+ --&gt; src/main.rs:4:5
+  |
+4 |     dangerous();
+  |     ^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `unsafe-example` (bin "unsafe-example") due to 1 previous error
+</code></pre>
+<p>Dengan blok <code>unsafe</code>, kita menyatakan kepada Rust bahwa kita sudah membaca
+dokumentasi fungsi tersebut, kita memahami cara menggunakannya dengan benar, dan
+kita sudah memverifikasi bahwa kita memenuhi kontrak fungsi tersebut.</p>
+<p>Untuk melakukan operasi unsafe di dalam badan fungsi unsafe, kamu tetap perlu
+menggunakan blok <code>unsafe</code>, sama seperti di dalam fungsi biasa, dan kompilator
+akan memperingatkanmu jika kamu lupa. Ini membantu kita menjaga blok <code>unsafe</code>
+tetap sekecil mungkin, karena operasi unsafe mungkin tidak diperlukan di seluruh
+badan fungsi.</p>
+<h4 id="membuat-safe-abstraction-di-atas-kode-unsafe"><a class="header" href="#membuat-safe-abstraction-di-atas-kode-unsafe">Membuat <em>Safe Abstraction</em> di atas Kode Unsafe</a></h4>
+<p>Hanya karena sebuah fungsi berisi kode unsafe, bukan berarti kita perlu menandai
+seluruh fungsi sebagai unsafe. Faktanya, membungkus kode unsafe dalam fungsi aman
+adalah abstraksi yang umum. Sebagai contoh, mari kita pelajari fungsi
+<code>split_at_mut</code> dari standar library, yang memerlukan sedikit kode unsafe. Kita
+akan mengeksplorasi bagaimana kita bisa mengimplementasikannya. <em>Method</em> aman ini
+didefinisikan pada <em>mutable slice</em>: Ia mengambil satu <em>slice</em> dan membuatnya
+menjadi dua dengan memisahkan <em>slice</em> pada indeks yang diberikan sebagai
+argumen. Kode 20-4 menunjukkan cara menggunakan <code>split_at_mut</code>.</p>
+<figure class="listing" id="listing-20-4">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = vec![1, 2, 3, 4, 5, 6];
+
+    let r = &amp;mut v[..];
+
+    let (a, b) = r.split_at_mut(3);
+
+    assert_eq!(a, &amp;mut [1, 2, 3]);
+    assert_eq!(b, &amp;mut [4, 5, 6]);
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 20-4: Menggunakan fungsi aman <code>split_at_mut</code></figcaption>
+</figure>
+<p>Kita tidak bisa mengimplementasikan fungsi ini hanya dengan Rust aman. Sebuah
+percobaan mungkin terlihat seperti Kode 20-5, yang tidak akan terkompilasi. Agar
+sederhana, kita akan mengimplementasikan <code>split_at_mut</code> sebagai fungsi, bukan
+sebagai <em>method</em>, dan hanya untuk <em>slice</em> dengan nilai <code>i32</code>, bukan untuk tipe
+<em>generic</em> <code>T</code>.</p>
+<figure class="listing" id="listing-20-5">
+<pre><code class="language-rust ignore does_not_compile">fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = values.len();
+
+    assert!(mid &lt;= len);
+
+    (&amp;mut values[..mid], &amp;mut values[mid..])
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let mut vector = vec![1, 2, 3, 4, 5, 6];
+</span><span class="boring">    let (left, right) = split_at_mut(&amp;mut vector, 3);
+</span><span class="boring">}</span></code></pre>
+<figcaption>Kode 20-5: Percobaan implementasi <code>split_at_mut</code> hanya dengan Rust aman</figcaption>
+</figure>
+<p>Fungsi ini pertama-tama mendapatkan panjang total <em>slice</em>. Kemudian, ia
+memastikan bahwa indeks yang diberikan sebagai parameter berada di dalam <em>slice</em>
+dengan memeriksa apakah indeks tersebut kurang dari atau sama dengan panjangnya.
+Pernyataan (<em>assertion</em>) ini berarti jika kita memberikan indeks yang lebih besar
+dari panjang untuk memisahkan <em>slice</em>, fungsi akan mengalami <em>panic</em> sebelum
+mencoba menggunakan indeks tersebut.</p>
+<p>Setelah itu, kita mengembalikan dua <em>mutable slice</em> dalam sebuah <em>tuple</em>: satu
+dari awal <em>slice</em> asli sampai indeks <code>mid</code>, dan satu lagi dari <code>mid</code> sampai akhir
+<em>slice</em>.</p>
+<p>Ketika kita mencoba mengompilasi kode di Kode 20-5, kita akan mendapat error:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling unsafe-example v0.1.0 (file:///projects/unsafe-example)
+error[E0499]: cannot borrow `*values` as mutable more than once at a time
+ --&gt; src/main.rs:6:31
+  |
+1 | fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+  |                         - let's call the lifetime of this reference `'1`
+...
+6 |     (&amp;mut values[..mid], &amp;mut values[mid..])
+  |     --------------------------^^^^^^--------
+  |     |     |                   |
+  |     |     |                   second mutable borrow occurs here
+  |     |     first mutable borrow occurs here
+  |     returning this value requires that `*values` is borrowed for `'1`
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+For more information about this error, try `rustc --explain E0499`.
+error: could not compile `unsafe-example` (bin "unsafe-example") due to 1 previous error
+</code></pre>
+<p><em>Borrow checker</em> Rust tidak bisa memahami bahwa kita meminjam bagian-bagian
+berbeda dari <em>slice</em>; ia hanya tahu bahwa kita meminjam dari <em>slice</em> yang sama
+dua kali. Meminjam bagian-bagian berbeda dari sebuah <em>slice</em> pada dasarnya tidak
+masalah karena kedua <em>slice</em> tersebut tidak saling tumpang-tindih, tetapi Rust
+tidak cukup pintar untuk mengetahui hal ini. Ketika kita tahu bahwa kode tersebut
+benar, tetapi Rust tidak, saatnya menggunakan kode unsafe.</p>
+<p>Kode 20-6 menunjukkan cara menggunakan blok <code>unsafe</code>, <em>raw pointer</em>, dan beberapa
+pemanggilan fungsi unsafe agar implementasi <code>split_at_mut</code> dapat berjalan.</p>
+<figure class="listing" id="listing-20-6">
+<pre class="playground"><code class="language-rust edition2024">use std::slice;
+
+fn split_at_mut(values: &amp;mut [i32], mid: usize) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = values.len();
+    let ptr = values.as_mut_ptr();
+
+    assert!(mid &lt;= len);
+
+    unsafe {
+        (
+            slice::from_raw_parts_mut(ptr, mid),
+            slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let mut vector = vec![1, 2, 3, 4, 5, 6];
+</span><span class="boring">    let (left, right) = split_at_mut(&amp;mut vector, 3);
+</span><span class="boring">}</span></code></pre>
+<figcaption>Kode 20-6: Menggunakan kode unsafe dalam implementasi fungsi <code>split_at_mut</code></figcaption>
+</figure>
+<p>Ingat dari bagian <a href="ch04-03-slices.html#the-slice-type">“The Slice Type”</a><!-- ignore --> di Bab 4
+bahwa <em>slice</em> adalah pointer ke sejumlah data beserta panjangnya. Kita
+menggunakan <em>method</em> <code>len</code> untuk mendapatkan panjang <em>slice</em> dan <em>method</em>
+<code>as_mut_ptr</code> untuk mengakses <em>raw pointer</em> dari <em>slice</em>. Dalam kasus ini, karena
+kita memiliki <em>mutable slice</em> dari nilai <code>i32</code>, <code>as_mut_ptr</code> mengembalikan <em>raw
+pointer</em> dengan tipe <code>*mut i32</code>, yang kita simpan dalam variabel <code>ptr</code>.</p>
+<p>Kita mempertahankan pernyataan bahwa indeks <code>mid</code> berada di dalam <em>slice</em>.
+Kemudian, kita sampai pada kode unsafe: Fungsi <code>slice::from_raw_parts_mut</code>
+mengambil sebuah <em>raw pointer</em> dan sebuah panjang, lalu membuat sebuah <em>slice</em>.
+Kita menggunakan fungsi ini untuk membuat <em>slice</em> yang dimulai dari <code>ptr</code> dan
+panjangnya <code>mid</code> item. Kemudian, kita memanggil <em>method</em> <code>add</code> pada <code>ptr</code> dengan
+<code>mid</code> sebagai argumen untuk mendapatkan <em>raw pointer</em> yang dimulai dari <code>mid</code>,
+dan kita membuat <em>slice</em> menggunakan pointer tersebut dengan panjang sisa item
+setelah <code>mid</code>.</p>
+<p>Fungsi <code>slice::from_raw_parts_mut</code> bersifat unsafe karena ia menerima sebuah
+<em>raw pointer</em> dan harus mempercayai bahwa pointer tersebut valid. <em>Method</em> <code>add</code>
+pada <em>raw pointer</em> juga bersifat unsafe karena ia harus mempercayai bahwa lokasi
+offset tersebut juga merupakan pointer yang valid. Oleh karena itu, kita harus
+menaruh blok <code>unsafe</code> di sekitar pemanggilan <code>slice::from_raw_parts_mut</code> dan
+<code>add</code> agar kita bisa memanggilnya. Dengan melihat kode dan dengan menambahkan
+pernyataan bahwa <code>mid</code> harus kurang dari atau sama dengan <code>len</code>, kita bisa
+mengetahui bahwa semua <em>raw pointer</em> yang dipakai di dalam blok <code>unsafe</code> akan
+menjadi pointer valid ke data di dalam <em>slice</em>. Ini adalah penggunaan <code>unsafe</code>
+yang dapat diterima dan tepat.</p>
+<p>Perhatikan bahwa kita tidak perlu menandai fungsi <code>split_at_mut</code> yang dihasilkan
+sebagai <code>unsafe</code>, dan kita bisa memanggil fungsi ini dari Rust aman. Kita sudah
+membuat <em>safe abstraction</em> untuk kode unsafe dengan implementasi fungsi yang
+menggunakan kode <code>unsafe</code> secara aman, karena fungsi ini hanya membuat pointer
+yang valid dari data yang dapat diakses fungsi ini.</p>
+<p>Sebaliknya, penggunaan <code>slice::from_raw_parts_mut</code> pada Kode 20-7 kemungkinan
+besar akan menyebabkan crash ketika <em>slice</em> tersebut digunakan. Kode ini
+mengambil lokasi memori sembarang dan membuat <em>slice</em> sepanjang 10.000 item.</p>
+<figure class="listing" id="listing-20-7">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::slice;
+
+    let address = 0x01234usize;
+    let r = address as *mut i32;
+
+    let values: &amp;[i32] = unsafe { slice::from_raw_parts_mut(r, 10000) };
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 20-7: Membuat slice dari lokasi memori sembarang</figcaption>
+</figure>
+<p>Kita tidak memiliki memori di lokasi sembarang ini, dan tidak ada jaminan bahwa
+<em>slice</em> yang dibuat kode ini berisi nilai <code>i32</code> yang valid. Mencoba menggunakan
+<code>values</code> seolah-olah itu adalah <em>slice</em> yang valid menghasilkan <em>undefined
+behavior</em>.</p>
+<h4 id="menggunakan-fungsi-extern-untuk-memanggil-kode-eksternal"><a class="header" href="#menggunakan-fungsi-extern-untuk-memanggil-kode-eksternal">Menggunakan Fungsi <code>extern</code> untuk Memanggil Kode Eksternal</a></h4>
+<p>Terkadang kode Rust kamu perlu berinteraksi dengan kode yang ditulis dalam bahasa
+lain. Untuk keperluan ini, Rust memiliki kata kunci <code>extern</code> yang memudahkan
+pembuatan dan penggunaan <em>Foreign Function Interface (FFI)</em>, yaitu cara bagi
+sebuah bahasa pemrograman untuk mendefinisikan fungsi dan memungkinkan bahasa
+pemrograman lain (asing) memanggil fungsi tersebut.</p>
+<p>Kode 20-8 menunjukkan cara membuat integrasi dengan fungsi <code>abs</code> dari standar
+library C. Fungsi yang dideklarasikan di dalam blok <code>extern</code> umumnya bersifat
+unsafe untuk dipanggil dari kode Rust, sehingga blok <code>extern</code> juga harus ditandai
+<code>unsafe</code>. Alasannya adalah bahasa lain tidak menerapkan aturan dan jaminan Rust,
+dan Rust tidak bisa memeriksanya, sehingga tanggung jawab untuk memastikan
+keamanan ada pada programmer.</p>
+<figure class="listing" id="listing-20-8">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">unsafe extern "C" {
+    fn abs(input: i32) -&gt; i32;
+}
+
+fn main() {
+    unsafe {
+        println!("Absolute value of -3 according to C: {}", abs(-3));
+    }
+}</code></pre>
+<figcaption>Kode 20-8: Mendeklarasikan dan memanggil fungsi <code>extern</code> yang didefinisikan di bahasa lain</figcaption>
+</figure>
+<p>Di dalam blok <code>unsafe extern "C"</code>, kita mencantumkan nama dan tanda tangan (<em>signature</em>)
+fungsi eksternal dari bahasa lain yang ingin kita panggil. Bagian <code>"C"</code>
+mendefinisikan <em>application binary interface (ABI)</em> mana yang digunakan fungsi
+eksternal tersebut: ABI menentukan cara memanggil fungsi di tingkat assembly.
+ABI <code>"C"</code> adalah yang paling umum dan mengikuti ABI dari bahasa pemrograman C.
+Informasi tentang semua ABI yang didukung Rust tersedia di <a href="../reference/items/external-blocks.html#abi">The Rust Reference</a>.</p>
+<p>Setiap item yang dideklarasikan di dalam blok <code>unsafe extern</code> secara implisit
+bersifat unsafe. Namun, beberapa fungsi FFI <em>memang</em> aman untuk dipanggil. Sebagai
+contoh, fungsi <code>abs</code> dari standar library C tidak memiliki pertimbangan keamanan
+memori, dan kita tahu fungsi itu bisa dipanggil dengan <code>i32</code> apa pun. Dalam kasus
+seperti ini, kita bisa menggunakan kata kunci <code>safe</code> untuk menyatakan bahwa fungsi
+spesifik ini aman dipanggil meskipun berada di dalam blok <code>unsafe extern</code>. Setelah
+kita membuat perubahan itu, pemanggilannya tidak lagi memerlukan blok <code>unsafe</code>,
+seperti yang ditunjukkan pada Kode 20-9.</p>
+<figure class="listing" id="listing-20-9">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">unsafe extern "C" {
+    safe fn abs(input: i32) -&gt; i32;
+}
+
+fn main() {
+    println!("Absolute value of -3 according to C: {}", abs(-3));
+}</code></pre>
+<figcaption>Kode 20-9: Menandai secara eksplisit sebuah fungsi sebagai <code>safe</code> di dalam blok <code>unsafe extern</code> dan memanggilnya dengan aman</figcaption>
+</figure>
+<p>Menandai sebuah fungsi sebagai <code>safe</code> tidak otomatis membuatnya aman! Sebaliknya,
+itu seperti sebuah janji yang kamu berikan kepada Rust bahwa fungsi tersebut
+aman. Tetap menjadi tanggung jawabmu untuk memastikan janji itu ditepati!</p>
+<h4 id="memanggil-fungsi-rust-dari-bahasa-lain"><a class="header" href="#memanggil-fungsi-rust-dari-bahasa-lain">Memanggil Fungsi Rust dari Bahasa Lain</a></h4>
+<p>Kita juga bisa menggunakan <code>extern</code> untuk membuat antarmuka yang memungkinkan
+bahasa lain memanggil fungsi Rust. Alih-alih membuat satu blok <code>extern</code> penuh,
+kita menambahkan kata kunci <code>extern</code> beserta ABI yang digunakan tepat sebelum
+kata kunci <code>fn</code> untuk fungsi yang relevan. Kita juga perlu menambahkan anotasi
+<code>#[unsafe(no_mangle)]</code> untuk memberi tahu kompilator Rust agar tidak melakukan
+<em>mangling</em> terhadap nama fungsi ini. <em>Mangling</em> adalah ketika kompilator
+mengubah nama yang kita berikan pada sebuah fungsi menjadi nama lain yang berisi
+informasi lebih banyak untuk digunakan oleh bagian lain dari proses kompilasi,
+tetapi kurang mudah dibaca manusia. Setiap kompilator bahasa pemrograman
+melakukan <em>mangling</em> dengan sedikit berbeda, sehingga agar fungsi Rust bisa
+dinamai oleh bahasa lain, kita harus menonaktifkan <em>name mangling</em> dari
+kompilator Rust. Ini bersifat unsafe karena tanpa <em>mangling</em> bawaan bisa terjadi
+tabrakan nama antar-<em>library</em>, sehingga menjadi tanggung jawab kita untuk
+memastikan bahwa nama yang kita pilih aman untuk diekspor tanpa <em>mangling</em>.</p>
+<p>Dalam contoh berikut, kita membuat fungsi <code>call_from_c</code> dapat diakses dari kode C,
+setelah dikompilasi menjadi <em>shared library</em> dan ditautkan dari C:</p>
+<pre><code>#[unsafe(no_mangle)]
+pub extern "C" fn call_from_c() {
+    println!("Just called a Rust function from C!");
+}
+</code></pre>
+<p>Penggunaan <code>extern</code> ini hanya memerlukan <code>unsafe</code> pada atribut, bukan pada blok
+<code>extern</code>.</p>
+<h3 id="mengakses-atau-mengubah-variabel-static-yang-mutable"><a class="header" href="#mengakses-atau-mengubah-variabel-static-yang-mutable">Mengakses atau Mengubah Variabel <em>Static</em> yang <em>Mutable</em></a></h3>
+<p>Dalam buku ini, kita belum membahas variabel global, yang didukung oleh Rust tetapi
+bisa menjadi bermasalah dengan aturan kepemilikan Rust. Jika dua <em>thread</em> mengakses
+variabel global <em>mutable</em> yang sama, hal itu bisa menyebabkan <em>data race</em>.</p>
+<p>Di Rust, variabel global disebut variabel <em>static</em>. Kode 20-10 menunjukkan contoh
+deklarasi dan penggunaan variabel static dengan <em>string slice</em> sebagai nilainya.</p>
+<figure class="listing" id="listing-20-10">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">static HELLO_WORLD: &amp;str = "Hello, world!";
+
+fn main() {
+    println!("value is: {HELLO_WORLD}");
+}</code></pre>
+<figcaption>Kode 20-10: Mendefinisikan dan menggunakan variabel static yang <em>immutable</em></figcaption>
+</figure>
+<p>Variabel static mirip dengan konstanta, yang sudah kita bahas di bagian
+<a href="ch03-01-variables-and-mutability.html#declaring-constants">“Declaring Constants”</a><!-- ignore --> di Bab 3. Berdasarkan konvensi,
+nama variabel static ditulis dalam <code>SCREAMING_SNAKE_CASE</code>. Variabel static hanya
+bisa menyimpan referensi dengan <em>lifetime</em> <code>'static</code>, yang berarti kompilator Rust
+dapat menentukan <em>lifetime</em>-nya sendiri dan kita tidak wajib menuliskannya secara
+eksplisit. Mengakses variabel static yang <em>immutable</em> bersifat aman.</p>
+<p>Perbedaan halus antara konstanta dan variabel static <em>immutable</em> adalah nilai dalam
+variabel static memiliki alamat tetap di dalam memori. Menggunakan nilainya selalu
+mengakses data yang sama. Konstanta, di sisi lain, boleh menduplikasi datanya setiap
+kali digunakan. Perbedaan lainnya adalah variabel static bisa bersifat <em>mutable</em>.
+Mengakses dan mengubah variabel static yang <em>mutable</em> bersifat <em>unsafe</em>. Kode 20-11
+menunjukkan cara mendeklarasikan, mengakses, dan mengubah variabel static <em>mutable</em>
+bernama <code>COUNTER</code>.</p>
+<figure class="listing" id="listing-20-11">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">static mut COUNTER: u32 = 0;
+
+/// SAFETY: Calling this from more than a single thread at a time is undefined
+/// behavior, so you *must* guarantee you only call it from a single thread at
+/// a time.
+unsafe fn add_to_count(inc: u32) {
+    unsafe {
+        COUNTER += inc;
+    }
+}
+
+fn main() {
+    unsafe {
+        // SAFETY: This is only called from a single thread in `main`.
+        add_to_count(3);
+        println!("COUNTER: {}", *(&amp;raw const COUNTER));
+    }
+}</code></pre>
+<figcaption>Kode 20-11: Membaca atau menulis variabel static yang <em>mutable</em> bersifat unsafe.</figcaption>
+</figure>
+<p>Seperti variabel biasa, kita menentukan <em>mutability</em> dengan kata kunci <code>mut</code>. Setiap
+kode yang membaca atau menulis <code>COUNTER</code> harus berada di dalam blok <code>unsafe</code>.
+Kode di Kode 20-11 terkompilasi dan mencetak <code>COUNTER: 3</code> seperti yang kita
+harapkan karena berjalan dalam satu <em>thread</em>. Jika beberapa <em>thread</em> mengakses
+<code>COUNTER</code>, kemungkinan besar akan terjadi <em>data race</em>, sehingga hal itu menjadi
+<em>undefined behavior</em>. Oleh karena itu, kita perlu menandai seluruh fungsi sebagai
+<code>unsafe</code> dan mendokumentasikan batasan keamanannya agar siapa pun yang memanggil
+fungsi tersebut tahu apa yang boleh dan tidak boleh mereka lakukan dengan aman.</p>
+<p>Setiap kali kita menulis fungsi unsafe, adalah kebiasaan (<em>idiomatic</em>) untuk
+menulis komentar yang diawali dengan <code>SAFETY</code> dan menjelaskan apa yang harus
+dilakukan pemanggil agar dapat memanggil fungsi tersebut dengan aman. Demikian
+pula, setiap kali kita melakukan operasi unsafe, adalah kebiasaan untuk menulis
+komentar yang diawali dengan <code>SAFETY</code> guna menjelaskan bagaimana aturan keamanan
+tersebut dipenuhi.</p>
+<p>Selain itu, kompilator secara default akan menolak setiap upaya membuat referensi
+ke variabel static <em>mutable</em> melalui <em>lint</em> kompilator. Kamu harus secara eksplisit
+menonaktifkan perlindungan <em>lint</em> tersebut dengan menambahkan anotasi
+<code>#[allow(static_mut_refs)]</code>, atau mengakses variabel static <em>mutable</em> melalui
+<em>raw pointer</em> yang dibuat dengan salah satu operator raw borrow. Ini juga mencakup
+kasus ketika referensi dibuat secara tidak terlihat, seperti ketika digunakan dalam
+<code>println!</code> pada contoh kode ini. Mewajibkan referensi ke variabel static <em>mutable</em>
+dibuat melalui <em>raw pointer</em> membantu membuat persyaratan keamanan untuk
+menggunakannya menjadi lebih jelas.</p>
+<p>Dengan data <em>mutable</em> yang dapat diakses secara global, sulit untuk memastikan
+tidak ada <em>data race</em>, itulah sebabnya Rust menganggap variabel static <em>mutable</em>
+sebagai unsafe. Jika memungkinkan, lebih baik menggunakan teknik konkurensi dan
+<em>smart pointer</em> yang aman untuk <em>thread</em> yang sudah kita bahas di Bab 16, sehingga
+kompilator memeriksa bahwa akses data dari berbagai <em>thread</em> dilakukan dengan aman.</p>
+<h3 id="mengimplementasikan-trait-unsafe"><a class="header" href="#mengimplementasikan-trait-unsafe">Mengimplementasikan <em>Trait</em> Unsafe</a></h3>
+<p>Kita bisa menggunakan <code>unsafe</code> untuk mengimplementasikan <em>trait</em> unsafe. Sebuah
+<em>trait</em> bersifat unsafe ketika setidaknya salah satu <em>method</em>-nya memiliki
+invarian yang tidak bisa diverifikasi oleh kompilator. Kita mendeklarasikan
+sebuah <em>trait</em> sebagai <code>unsafe</code> dengan menambahkan kata kunci <code>unsafe</code> sebelum
+<code>trait</code>, dan menandai implementasi <em>trait</em> tersebut sebagai <code>unsafe</code> juga, seperti
+yang ditunjukkan pada Kode 20-12.</p>
+<figure class="listing" id="listing-20-12">
+<pre class="playground"><code class="language-rust edition2024">unsafe trait Foo {
+    // methods go here
+}
+
+unsafe impl Foo for i32 {
+    // method implementations go here
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption>Kode 20-12: Mendefinisikan dan mengimplementasikan trait unsafe</figcaption>
+</figure>
+<p>Dengan menggunakan <code>unsafe impl</code>, kita berjanji bahwa kita akan memenuhi invarian
+yang tidak bisa diverifikasi oleh kompilator.</p>
+<p>Sebagai contoh, ingat <em>marker trait</em> <code>Send</code> dan <code>Sync</code> yang sudah kita bahas di
+bagian <a href="ch16-04-extensible-concurrency-sync-and-send.html">“Extensible Concurrency with <code>Send</code> and <code>Sync</code>”</a><!-- ignore -->
+di Bab 16: Kompilator mengimplementasikan trait ini secara otomatis jika tipe kita
+seluruhnya tersusun dari tipe lain yang mengimplementasikan <code>Send</code> dan <code>Sync</code>. Jika
+kita membuat tipe yang berisi tipe yang tidak mengimplementasikan <code>Send</code> atau
+<code>Sync</code>, seperti <em>raw pointer</em>, dan kita ingin menandai tipe tersebut sebagai <code>Send</code>
+atau <code>Sync</code>, kita harus menggunakan <code>unsafe</code>. Rust tidak bisa memverifikasi bahwa
+tipe kita memenuhi jaminan bahwa ia aman untuk dikirim antar-<em>thread</em> atau diakses
+dari banyak <em>thread</em>; oleh karena itu, kita perlu melakukan pemeriksaan tersebut
+secara manual dan menyatakannya dengan <code>unsafe</code>.</p>
+<h3 id="mengakses-field-dari-sebuah-union"><a class="header" href="#mengakses-field-dari-sebuah-union">Mengakses Field dari Sebuah <em>Union</em></a></h3>
+<p>Tindakan terakhir yang hanya berfungsi dengan <code>unsafe</code> adalah mengakses field dari
+sebuah <em>union</em>. <em>Union</em> mirip dengan <code>struct</code>, tetapi hanya satu field yang
+dideklarasikan yang digunakan pada satu waktu dalam instans tertentu. <em>Union</em>
+terutama digunakan untuk berinteraksi dengan <em>union</em> dalam kode C. Mengakses field
+<em>union</em> bersifat unsafe karena Rust tidak bisa menjamin tipe data yang sedang
+disimpan dalam instans <em>union</em>. Kamu bisa mempelajari lebih lanjut tentang <em>union</em>
+di <a href="../reference/items/unions.html">The Rust Reference</a>.</p>
+<h3 id="menggunakan-miri-untuk-memeriksa-kode-unsafe"><a class="header" href="#menggunakan-miri-untuk-memeriksa-kode-unsafe">Menggunakan Miri untuk Memeriksa Kode Unsafe</a></h3>
+<p>Ketika menulis kode unsafe, kamu mungkin ingin memeriksa bahwa apa yang sudah
+kamu tulis benar-benar aman dan benar. Salah satu cara terbaik untuk melakukannya
+adalah dengan menggunakan Miri, sebuah alat resmi Rust untuk mendeteksi
+<em>undefined behavior</em>. Jika <em>borrow checker</em> adalah alat <em>statis</em> yang bekerja
+pada saat kompilasi, Miri adalah alat <em>dinamis</em> yang bekerja pada saat <em>runtime</em>.
+Miri memeriksa kode kamu dengan menjalankan program atau <em>test suite</em>-nya, dan
+mendeteksi ketika kamu melanggar aturan yang dipahaminya tentang bagaimana Rust
+seharusnya bekerja.</p>
+<p>Menggunakan Miri membutuhkan build <em>nightly</em> dari Rust (yang kita bahas lebih
+lanjut di <a href="appendix-07-nightly-rust.html">Lampiran G: Bagaimana Rust Dibuat dan “Nightly Rust”</a><!-- ignore -->).
+Kamu bisa memasang Rust <em>nightly</em> sekaligus alat Miri dengan mengetik <code>rustup +nightly component add miri</code>. Ini tidak mengubah versi Rust yang digunakan
+proyekmu; ia hanya menambahkan alat tersebut ke sistemmu sehingga kamu bisa
+menggunakannya ketika diperlukan. Kamu bisa menjalankan Miri pada sebuah proyek
+dengan mengetik <code>cargo +nightly miri run</code> atau <code>cargo +nightly miri test</code>.</p>
+<p>Sebagai contoh betapa membantunya alat ini, perhatikan apa yang terjadi ketika
+kita menjalankannya terhadap Kode 20-7.</p>
+<pre><code class="language-console">$ cargo +nightly miri run
+   Compiling unsafe-example v0.1.0 (file:///projects/unsafe-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running `file:///home/.rustup/toolchains/nightly/bin/cargo-miri runner target/miri/debug/unsafe-example`
+warning: integer-to-pointer cast
+ --&gt; src/main.rs:5:13
+  |
+5 |     let r = address as *mut i32;
+  |             ^^^^^^^^^^^^^^^^^^^ integer-to-pointer cast
+  |
+  = help: this program is using integer-to-pointer casts or (equivalently) `ptr::with_exposed_provenance`, which means that Miri might miss pointer bugs in this program
+  = help: see https://doc.rust-lang.org/nightly/std/ptr/fn.with_exposed_provenance.html for more details on that operation
+  = help: to ensure that Miri does not miss bugs in your program, use Strict Provenance APIs (https://doc.rust-lang.org/nightly/std/ptr/index.html#strict-provenance, https://crates.io/crates/sptr) instead
+  = help: you can then set `MIRIFLAGS=-Zmiri-strict-provenance` to ensure you are not relying on `with_exposed_provenance` semantics
+  = help: alternatively, `MIRIFLAGS=-Zmiri-permissive-provenance` disables this warning
+
+error: Undefined Behavior: constructing invalid value of type &amp;mut [i32]: encountered a dangling reference (0x1234[noalloc] has no provenance)
+ --&gt; src/main.rs:7:35
+  |
+7 |     let values: &amp;[i32] = unsafe { slice::from_raw_parts_mut(r, 10000) };
+  |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Undefined Behavior occurred here
+  |
+  = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+  = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 1 warning emitted
+
+</code></pre>
+<p>Miri dengan tepat memperingatkan bahwa kita melakukan <em>cast</em> dari integer ke
+pointer, yang mungkin menjadi masalah, tetapi Miri tidak bisa memastikan apakah
+memang ada masalah karena ia tidak tahu dari mana pointer tersebut berasal. Lalu,
+Miri mengembalikan error di tempat Kode 20-7 memiliki <em>undefined behavior</em> karena
+kita memiliki <em>dangling pointer</em>. Berkat Miri, kita sekarang tahu ada risiko
+<em>undefined behavior</em>, dan kita bisa memikirkan cara membuat kode tersebut aman. Dalam
+beberapa kasus, Miri bahkan bisa memberikan rekomendasi tentang cara memperbaiki
+error.</p>
+<p>Miri tidak menangkap semua kesalahan yang mungkin kamu buat ketika menulis kode
+unsafe. Miri adalah alat <em>dynamic analysis</em>, sehingga ia hanya menangkap masalah
+pada kode yang benar-benar dijalankan. Artinya, kamu perlu menggunakannya bersama
+teknik pengujian yang baik untuk meningkatkan keyakinanmu terhadap kode unsafe yang
+sudah kamu tulis. Miri juga tidak mencakup setiap kemungkinan cara kode kamu bisa
+tidak sahih (<em>unsound</em>).</p>
+<p>Dengan kata lain: Jika Miri <em>memang</em> menangkap masalah, kamu tahu ada bug, tetapi
+jika Miri <em>tidak</em> menangkap bug, itu tidak berarti tidak ada masalah. Meski
+begitu, ia bisa menangkap banyak hal. Cobalah jalankan pada contoh-contoh kode
+unsafe lainnya di bab ini dan lihat apa katanya!</p>
+<p>Kamu bisa mempelajari lebih lanjut tentang Miri di <a href="https://github.com/rust-lang/miri">repositori GitHub-nya</a>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="when-to-use-unsafe-code"></a></p>
+<h3 id="menggunakan-kode-unsafe-dengan-benar"><a class="header" href="#menggunakan-kode-unsafe-dengan-benar">Menggunakan Kode Unsafe dengan Benar</a></h3>
+<p>Menggunakan <code>unsafe</code> untuk memakai salah satu dari lima superpower yang baru saja
+dibahas bukanlah hal yang salah atau bahkan dicela, tetapi lebih sulit untuk
+membuat kode <code>unsafe</code> menjadi benar karena kompilator tidak bisa membantu menjaga
+keamanan memori. Ketika kamu punya alasan untuk menggunakan kode <code>unsafe</code>, kamu
+boleh melakukannya, dan keberadaan anotasi <code>unsafe</code> yang eksplisit membuat lebih
+mudah untuk melacak sumber masalah ketika masalah itu terjadi. Setiap kali kamu
+menulis kode unsafe, kamu bisa menggunakan Miri untuk membantumu lebih yakin bahwa
+kode yang sudah kamu tulis mematuhi aturan Rust.</p>
+<p>Untuk pembahasan yang jauh lebih mendalam tentang cara bekerja secara efektif
+dengan unsafe Rust, bacalah panduan resmi Rust untuk <code>unsafe</code>, yaitu
+<a href="https://doc.rust-lang.org/nomicon/">The Rustonomicon</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-00-advanced-features.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-02-advanced-traits.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-00-advanced-features.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-02-advanced-traits.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

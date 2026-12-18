@@ -1,0 +1,477 @@
+<!DOCTYPE HTML>
+<html lang="id" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Memindahkan Data Antar-Thread dengan Message Passing - Bahasa Pemrograman Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Terjemahan bahasa Indonesia dari The Rust Programming Language">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-9b260d1d.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4fe66237.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Bahasa Pemrograman Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-message-passing-to-transfer-data-between-threads"></a></p>
+<h2 id="mentransfer-data-antar-thread-dengan-pengiriman-pesan"><a class="header" href="#mentransfer-data-antar-thread-dengan-pengiriman-pesan">Mentransfer Data Antar-Thread dengan Pengiriman Pesan</a></h2>
+<p>Salah satu pendekatan yang semakin populer untuk memastikan konkurensi yang aman adalah <em>pengiriman pesan</em> (<em>message passing</em>), di mana <em>thread</em> atau aktor saling berkomunikasi dengan mengirimkan pesan yang berisi data. Berikut ini ide tersebut dalam sebuah slogan dari <a href="https://golang.org/doc/effective_go.html#concurrency">dokumentasi bahasa Go</a>: “Jangan berkomunikasi dengan berbagi memori; sebaliknya, berbagilah memori dengan berkomunikasi.”</p>
+<p>Untuk mewujudkan konkurensi berbasis pengiriman pesan, <em>standard library</em> Rust menyediakan implementasi <em>channel</em>. <em>Channel</em> adalah konsep pemrograman umum di mana data dikirim dari satu <em>thread</em> ke <em>thread</em> lain.</p>
+<p>Kamu bisa membayangkan <em>channel</em> dalam pemrograman seperti saluran air satu arah, misalnya sungai atau aliran. Jika kamu memasukkan sesuatu seperti bebek karet ke dalam sungai, ia akan hanyut mengikuti arus sampai ke ujung jalur air tersebut.</p>
+<p>Sebuah <em>channel</em> memiliki dua bagian: <em>transmitter</em> dan <em>receiver</em>. Bagian <em>transmitter</em> adalah lokasi hulu tempat kamu memasukkan bebek karet ke sungai, dan bagian <em>receiver</em> adalah tempat bebek karet itu berakhir di hilir. Satu bagian kode memanggil metode pada <em>transmitter</em> dengan data yang ingin dikirim, dan bagian lain memeriksa ujung penerima untuk pesan yang datang. Sebuah <em>channel</em> dikatakan <em>ditutup</em> (<em>closed</em>) jika salah satu bagian <em>transmitter</em> atau <em>receiver</em> di-<em>drop</em>.</p>
+<p>Di sini, kita akan membangun sebuah program yang memiliki satu <em>thread</em> untuk menghasilkan nilai dan mengirimkannya melalui <em>channel</em>, serta <em>thread</em> lain yang akan menerima nilai-nilai tersebut dan mencetaknya. Kita akan mengirim nilai-nilai sederhana antar-<em>thread</em> menggunakan <em>channel</em> untuk mengilustrasikan fitur ini. Setelah kamu terbiasa dengan tekniknya, kamu bisa menggunakan <em>channel</em> untuk <em>thread</em> mana pun yang perlu berkomunikasi satu sama lain, seperti sistem obrolan atau sistem di mana banyak <em>thread</em> mengerjakan bagian-bagian dari suatu perhitungan dan mengirimkan bagian-bagian tersebut ke satu <em>thread</em> yang mengagregasi hasilnya.</p>
+<p>Pertama, di Kode 16-6, kita akan membuat sebuah <em>channel</em> tetapi belum melakukan apa pun dengannya. Perhatikan bahwa kode ini belum akan dapat dikompilasi karena Rust tidak dapat mengetahui tipe nilai apa yang ingin kita kirim melalui <em>channel</em>.</p>
+<figure class="listing" id="listing-16-6">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use std::sync::mpsc;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+}</code></pre>
+<figcaption>Kode 16-6: Membuat channel dan menugaskan kedua bagiannya ke tx dan rx</figcaption>
+</figure>
+<p>Kita membuat <em>channel</em> baru menggunakan fungsi <code>mpsc::channel</code>; <code>mpsc</code> singkatan dari <em>multiple producer, single consumer</em> (banyak produser, satu konsumer). Singkatnya, cara <em>standard library</em> Rust mengimplementasikan <em>channel</em> berarti sebuah <em>channel</em> dapat memiliki banyak ujung <em>pengirim</em> (<em>sending</em>) yang menghasilkan nilai, tetapi hanya satu ujung <em>penerima</em> (<em>receiving</em>) yang mengonsumsi nilai-nilai tersebut. Bayangkan beberapa aliran yang mengalir bersama ke dalam satu sungai besar: semua yang dikirim lewat salah satu aliran akan berakhir di satu sungai di ujungnya. Kita akan mulai dengan satu produser untuk saat ini, tetapi kita akan menambahkan banyak produser ketika contoh ini sudah berjalan.</p>
+<p>Fungsi <code>mpsc::channel</code> mengembalikan sebuah <em>tuple</em>, di mana elemen pertamanya adalah ujung pengirim—<em>transmitter</em>—dan elemen keduanya adalah ujung penerima—<em>receiver</em>. Singkatan <code>tx</code> dan <code>rx</code> secara tradisional digunakan di banyak bidang untuk <em>transmitter</em> dan <em>receiver</em>, sehingga kita menamai variabel kita demikian untuk menunjukkan masing-masing ujung. Kita menggunakan pernyataan <code>let</code> dengan sebuah pola yang men-<em>destructure</em> <em>tuple</em> tersebut; kita akan membahas penggunaan pola dalam pernyataan <code>let</code> dan <em>destructuring</em> di Bab 19. Untuk saat ini, cukup ketahui bahwa menggunakan pernyataan <code>let</code> dengan cara ini adalah pendekatan yang praktis untuk mengambil bagian-bagian dari <em>tuple</em> yang dikembalikan oleh <code>mpsc::channel</code>.</p>
+<p>Mari kita pindahkan ujung pengirim ke dalam <em>thread</em> yang di-<em>spawn</em> dan minta ia mengirim satu <em>string</em> sehingga <em>thread</em> yang di-<em>spawn</em> berkomunikasi dengan <em>thread</em> utama, seperti yang ditunjukkan di Kode 16-7. Ini seperti memasukkan bebek karet ke sungai di hulu atau mengirim pesan obrolan dari satu <em>thread</em> ke <em>thread</em> lain.</p>
+<figure class="listing" id="listing-16-7">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    thread::spawn(move || {
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+    });
+}</code></pre>
+</figure>
+<p>Sekali lagi, kita menggunakan <code>thread::spawn</code> untuk membuat <em>thread</em> baru lalu menggunakan <code>move</code> untuk memindahkan <code>tx</code> ke dalam <em>closure</em> sehingga <em>thread</em> yang di-<em>spawn</em> memiliki <code>tx</code>. <em>Thread</em> yang di-<em>spawn</em> perlu memiliki <em>transmitter</em> agar dapat mengirim pesan melalui <em>channel</em>.</p>
+<p><em>Transmitter</em> memiliki metode <code>send</code> yang menerima nilai yang ingin kita kirim. Metode <code>send</code> mengembalikan tipe <code>Result&lt;T, E&gt;</code>, sehingga jika <em>receiver</em> sudah di-<em>drop</em> dan tidak ada tempat untuk mengirim nilai, operasi pengiriman akan mengembalikan error. Dalam contoh ini, kita memanggil <code>unwrap</code> untuk melakukan <em>panic</em> jika terjadi error. Namun, dalam aplikasi nyata, kita seharusnya menanganinya dengan benar: kembali ke Bab 9 untuk meninjau strategi penanganan <em>error</em> yang tepat.</p>
+<p>Di Kode 16-8, kita akan mengambil nilai dari <em>receiver</em> di <em>thread</em> utama. Ini seperti mengambil bebek karet dari air di ujung sungai atau menerima pesan obrolan.</p>
+<figure class="listing" id="listing-16-8">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    thread::spawn(move || {
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+    });
+
+    let received = rx.recv().unwrap();
+    println!("Got: {received}");
+}</code></pre>
+</figure>
+<p><em>Receiver</em> memiliki dua metode yang berguna: <code>recv</code> dan <code>try_recv</code>. Kita menggunakan <code>recv</code>, singkatan dari <em>receive</em> (terima), yang akan memblokir eksekusi <em>thread</em> utama dan menunggu sampai sebuah nilai dikirim melalui <em>channel</em>. Setelah sebuah nilai dikirim, <code>recv</code> akan mengembalikannya dalam sebuah <code>Result&lt;T, E&gt;</code>. Ketika <em>transmitter</em> ditutup, <code>recv</code> akan mengembalikan error untuk menandakan bahwa tidak ada lagi nilai yang akan datang.</p>
+<p>Metode <code>try_recv</code> tidak memblokir, tetapi sebaliknya akan langsung mengembalikan <code>Result&lt;T, E&gt;</code>: sebuah nilai <code>Ok</code> yang berisi pesan jika tersedia dan nilai <code>Err</code> jika pada saat itu tidak ada pesan. Menggunakan <code>try_recv</code> berguna jika <em>thread</em> ini memiliki pekerjaan lain yang harus dilakukan sambil menunggu pesan: kita dapat menulis perulangan yang memanggil <code>try_recv</code> setiap beberapa saat, menangani pesan jika tersedia, dan jika tidak, mengerjakan pekerjaan lain sebentar sebelum memeriksa lagi.</p>
+<p>Kita menggunakan <code>recv</code> dalam contoh ini untuk kesederhanaan; kita tidak memiliki pekerjaan lain untuk <em>thread</em> utama selain menunggu pesan, sehingga memblokir <em>thread</em> utama adalah pilihan yang tepat.</p>
+<p>Ketika kita menjalankan kode di Kode 16-8, kita akan melihat nilai dicetak dari <em>thread</em> utama:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">Got: hi
+</code></pre>
+<p>Sempurna!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="channels-and-ownership-transference"></a></p>
+<h3 id="mentransfer-ownership-melalui-channel"><a class="header" href="#mentransfer-ownership-melalui-channel">Mentransfer Ownership Melalui Channel</a></h3>
+<p>Aturan <em>ownership</em> memainkan peran penting dalam pengiriman pesan karena membantu kamu menulis kode konkuren yang aman. Mencegah error dalam pemrograman konkuren adalah keuntungan dari memikirkan <em>ownership</em> di seluruh program Rust-mu. Mari kita lakukan eksperimen untuk menunjukkan bagaimana <em>channel</em> dan <em>ownership</em> bekerja sama untuk mencegah masalah: kita akan mencoba menggunakan nilai <code>val</code> di <em>thread</em> yang di-<em>spawn</em> <em>setelah</em> kita mengirimkannya melalui <em>channel</em>. Coba kompilasi kode di Kode 16-9 untuk melihat mengapa kode ini tidak diizinkan.</p>
+<figure class="listing" id="listing-16-9">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    thread::spawn(move || {
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+        println!("val is {val}");
+    });
+
+    let received = rx.recv().unwrap();
+    println!("Got: {received}");
+}</code></pre>
+<figcaption>Kode 16-9: Mencoba menggunakan val setelah kita mengirimkannya melalui channel</figcaption>
+</figure>
+<p>Di sini, kita mencoba mencetak <code>val</code> setelah kita mengirimkannya melalui channel lewat <code>tx.send</code>. Mengizinkan hal ini adalah ide yang buruk: setelah nilai dikirim ke <em>thread</em> lain, <em>thread</em> tersebut dapat mengubah atau men-<em>drop</em>-nya sebelum kita mencoba menggunakan nilai itu lagi. Kemungkinan besar, modifikasi dari <em>thread</em> lain dapat menyebabkan error atau hasil yang tidak terduga karena data yang tidak konsisten atau tidak ada. Namun, Rust memberi kita error jika kita mencoba mengompilasi kode di Kode 16-9:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling message-passing v0.1.0 (file:///projects/message-passing)
+error[E0382]: borrow of moved value: `val`
+  --&gt; src/main.rs:10:27
+   |
+ 8 |         let val = String::from("hi");
+   |             --- move occurs because `val` has type `String`, which does not implement the `Copy` trait
+ 9 |         tx.send(val).unwrap();
+   |                 --- value moved here
+10 |         println!("val is {val}");
+   |                           ^^^ value borrowed here after move
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `message-passing` (bin "message-passing") due to 1 previous error
+</code></pre>
+<p>Kesalahan konkurensi kita telah menyebabkan error saat kompilasi. Fungsi <code>send</code> mengambil <em>ownership</em> dari parameternya, dan ketika nilai dipindahkan, <em>receiver</em> mengambil <em>ownership</em>-nya. Ini mencegah kita secara tidak sengaja menggunakan nilai itu lagi setelah mengirimkannya; sistem <em>ownership</em> memeriksa bahwa semuanya baik-baik saja.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="sending-multiple-values-and-seeing-the-receiver-waiting"></a></p>
+<h3 id="mengirim-banyak-nilai"><a class="header" href="#mengirim-banyak-nilai">Mengirim Banyak Nilai</a></h3>
+<p>Kode di Kode 16-8 berhasil dikompilasi dan dijalankan, tetapi kode itu belum secara jelas menunjukkan bahwa dua <em>thread</em> terpisah sedang berbicara satu sama lain melalui <em>channel</em>.</p>
+<p>Di Kode 16-10, kita telah melakukan beberapa modifikasi yang akan membuktikan bahwa kode di Kode 16-8 berjalan secara konkuren: <em>thread</em> yang di-<em>spawn</em> sekarang akan mengirim beberapa pesan dan berhenti sejenak selama satu detik di antara setiap pesan.</p>
+<figure class="listing" id="listing-16-10">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre><code class="language-rust noplayground">use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    thread::spawn(move || {
+        let vals = vec![
+            String::from("hi"),
+            String::from("from"),
+            String::from("the"),
+            String::from("thread"),
+        ];
+
+        for val in vals {
+            tx.send(val).unwrap();
+            thread::sleep(Duration::from_secs(1));
+        }
+    });
+
+    for received in rx {
+        println!("Got: {received}");
+    }
+}</code></pre>
+<figcaption>Kode 16-10: Mengirim beberapa pesan dan berjeda di antara setiap pesan</figcaption>
+</figure>
+<p>Kali ini, <em>thread</em> yang di-<em>spawn</em> memiliki sebuah <em>vector</em> <em>string</em> yang ingin kita kirim ke <em>thread</em> utama. Kita melakukan iterasi pada <em>vector</em> tersebut, mengirim setiap <em>string</em> satu per satu, dan berjeda di antara setiap pengiriman dengan memanggil fungsi <code>thread::sleep</code> dengan nilai <code>Duration</code> selama satu detik.</p>
+<p>Di <em>thread</em> utama, kita tidak lagi memanggil fungsi <code>recv</code> secara eksplisit: sebaliknya, kita memperlakukan <code>rx</code> sebagai sebuah <em>iterator</em>. Untuk setiap nilai yang diterima, kita mencetaknya. Ketika <em>channel</em> ditutup, iterasi akan berakhir.</p>
+<p>Ketika menjalankan kode di Kode 16-10, kamu seharusnya melihat keluaran berikut dengan jeda satu detik di antara setiap baris:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">Got: hi
+Got: from
+Got: the
+Got: thread
+</code></pre>
+<p>Karena kita tidak memiliki kode yang berhenti atau menunda di perulangan <code>for</code> di <em>thread</em> utama, kita dapat mengetahui bahwa <em>thread</em> utama sedang menunggu untuk menerima nilai dari <em>thread</em> yang di-<em>spawn</em>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-multiple-producers-by-cloning-the-transmitter"></a></p>
+<h3 id="membuat-banyak-produser"><a class="header" href="#membuat-banyak-produser">Membuat Banyak Produser</a></h3>
+<p>Sebelumnya kita menyebutkan bahwa <code>mpsc</code> adalah akronim dari <em>multiple producer, single consumer</em>. Mari kita manfaatkan <code>mpsc</code> dan kembangkan kode di Kode 16-10 untuk membuat beberapa <em>thread</em> yang semuanya mengirim nilai ke <em>receiver</em> yang sama. Kita dapat melakukannya dengan meng-<em>clone</em> <em>transmitter</em>, seperti yang ditunjukkan di Kode 16-11.</p>
+<figure class="listing" id="listing-16-11">
+<span class="file-name">Nama file: src/main.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">use std::sync::mpsc;
+</span><span class="boring">use std::thread;
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    // --snip--
+
+    let (tx, rx) = mpsc::channel();
+
+    let tx1 = tx.clone();
+    thread::spawn(move || {
+        let vals = vec![
+            String::from("hi"),
+            String::from("from"),
+            String::from("the"),
+            String::from("thread"),
+        ];
+
+        for val in vals {
+            tx1.send(val).unwrap();
+            thread::sleep(Duration::from_secs(1));
+        }
+    });
+
+    thread::spawn(move || {
+        let vals = vec![
+            String::from("more"),
+            String::from("messages"),
+            String::from("for"),
+            String::from("you"),
+        ];
+
+        for val in vals {
+            tx.send(val).unwrap();
+            thread::sleep(Duration::from_secs(1));
+        }
+    });
+
+    for received in rx {
+        println!("Got: {received}");
+    }
+
+    // --snip--
+<span class="boring">}</span></code></pre>
+<figcaption>Kode 16-11: Mengirim banyak pesan dari banyak produser</figcaption>
+</figure>
+<p>Kali ini, sebelum kita membuat <em>thread</em> pertama yang di-<em>spawn</em>, kita memanggil <code>clone</code> pada <em>transmitter</em>. Ini akan memberi kita <em>transmitter</em> baru yang dapat kita berikan ke <em>thread</em> pertama yang di-<em>spawn</em>. Kita memberikan <em>transmitter</em> asli ke <em>thread</em> kedua yang di-<em>spawn</em>. Ini memberi kita dua <em>thread</em>, masing-masing mengirim pesan yang berbeda ke satu <em>receiver</em>.</p>
+<p>Ketika kamu menjalankan kode ini, keluaranmu seharusnya terlihat kurang lebih seperti ini:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">Got: hi
+Got: more
+Got: from
+Got: messages
+Got: for
+Got: the
+Got: thread
+Got: you
+</code></pre>
+<p>Kamu mungkin melihat nilai-nilai dalam urutan lain, bergantung pada sistemmu. Inilah yang membuat konkurensi menarik sekaligus sulit. Jika kamu bereksperimen dengan <code>thread::sleep</code>, dengan memberikan berbagai nilai di <em>thread</em> yang berbeda, setiap eksekusi akan lebih bersifat nondeterministik dan menghasilkan keluaran yang berbeda setiap kali.</p>
+<p>Sekarang setelah kita melihat cara kerja <em>channel</em>, mari kita lihat metode lain untuk konkurensi.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch16-01-threads.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch16-03-shared-state.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch16-01-threads.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch16-03-shared-state.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

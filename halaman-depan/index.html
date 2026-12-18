@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Rust dalam Bahasa Indonesia</title>
+<meta name="description" content="Terjemahan bahasa Indonesia dari The Rust Programming Language dan kursus Comprehensive Rust.">
+<style>
+  :root {
+    --bg: #faf7f2; --fg: #1d1b19; --muted: #6a645c; --card: #ffffff;
+    --line: #e4ddd2; --accent: #b7410e; --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161412; --fg: #efe9e0; --muted: #a39b8f; --card: #201d1a;
+      --line: #342f2a; --accent: #e8743b; --accent-fg: #161412;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 16px 40px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); max-width: 56ch; margin: 0 0 40px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; text-decoration: none; color: inherit;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+  .tag { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .card h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; }
+  .card p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .go { margin-top: auto; padding-top: 10px; font-weight: 600; color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Belajar Rust dalam Bahasa Indonesia</h1>
+  <p class="lead">Dua sumber belajar Rust yang diterjemahkan ke bahasa Indonesia: satu buku untuk dibaca runtut, satu kursus lengkap dengan slide dan latihan.</p>
+
+  <div class="grid">
+    <a class="card" href="buku/">
+      <span class="tag">Buku</span>
+      <h2>Bahasa Pemrograman Rust</h2>
+      <p>Terjemahan <em>The Rust Programming Language</em>, buku resmi Rust. Dibaca bab demi bab, dari instalasi sampai membuat web server.</p>
+      <span class="go">Mulai membaca →</span>
+    </a>
+    <a class="card" href="kursus/">
+      <span class="tag">Kursus</span>
+      <h2>Comprehensive Rust</h2>
+      <p>Terjemahan kursus Rust dari Google: slide per topik dan latihan yang bisa dikerjakan langsung.</p>
+      <span class="go">Mulai belajar →</span>
+    </a>
+  </div>
+
+  <footer>
+    Terjemahan tidak resmi. Sumber asli:
+    <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> (MIT/Apache-2.0) dan
+    <a href="https://github.com/google/comprehensive-rust">Comprehensive Rust</a> (Apache-2.0, CC BY 4.0).
+  </footer>
+</main>
+</body>
+</html>
