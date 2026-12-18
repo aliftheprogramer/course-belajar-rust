@@ -1,0 +1,9 @@
+.git
+book
+src-build
+src-en
+situs/buku
+situs/index.html
+PANDUAN-TERJEMAHAN.md
+*.sh
+docker-compose.yml
